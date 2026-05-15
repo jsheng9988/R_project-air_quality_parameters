@@ -1,0 +1,951 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Siow Jia Sheng},
+  pdfauthor={me},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Siow Jia Sheng}
+\author{me}
+\date{2023-12-13}
+
+\begin{document}
+\maketitle
+
+\hypertarget{data-cleaning}{%
+\section{1. Data cleaning}\label{data-cleaning}}
+
+First we load the libraries
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(magrittr)}
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v dplyr     1.1.4     v readr     2.1.4
+## v forcats   1.0.0     v stringr   1.5.0
+## v ggplot2   3.4.4     v tibble    3.2.1
+## v lubridate 1.9.3     v tidyr     1.3.0
+## v purrr     1.0.2     
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x tidyr::extract()   masks magrittr::extract()
+## x dplyr::filter()    masks stats::filter()
+## x dplyr::lag()       masks stats::lag()
+## x purrr::set_names() masks magrittr::set_names()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggcorrplot)}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\FunctionTok{library}\NormalTok{(openair)}
+\FunctionTok{library}\NormalTok{(plotly)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'plotly'
+## 
+## The following object is masked from 'package:ggplot2':
+## 
+##     last_plot
+## 
+## The following object is masked from 'package:stats':
+## 
+##     filter
+## 
+## The following object is masked from 'package:graphics':
+## 
+##     layout
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(ggpubr)}
+\FunctionTok{library}\NormalTok{(reshape2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 
+## Attaching package: 'reshape2'
+## 
+## The following object is masked from 'package:tidyr':
+## 
+##     smiths
+\end{verbatim}
+
+First we import the dataset and view the first 5 lines.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"TDG{-}LGZ{-}2021.csv"}\NormalTok{,}\AttributeTok{na.strings=}\FunctionTok{c}\NormalTok{(}\StringTok{" "}\NormalTok{,}\StringTok{"NA"}\NormalTok{), }\AttributeTok{sep=}\StringTok{";"}\NormalTok{)}
+\FunctionTok{head}\NormalTok{(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Mese.Anno giorno     data so2   nox   no   no2   o3 pm10 pm25 D.0.28 D.0.40
+## 1  Jan-2021      1 01/01/21 0.1 24.04 3.77 18.25 10.2 22.9 18.3  72088  10521
+## 2  Jan-2021      2 02/01/21 0.1 15.50 0.77 14.32 41.0  6.4  5.0  12437   2049
+## 3  Jan-2021      3 03/01/21 0.1 14.60 0.61 13.67 25.9  6.9  5.8  18372   2283
+## 4  Jan-2021      4 04/01/21 0.2 33.12 8.61 19.92 15.7 11.3  9.1  28782   3256
+## 5  Jan-2021      5 05/01/21 0.2 28.11 5.92 19.02 18.3  9.9  9.4  26535   2773
+## 6  Jan-2021      6 06/01/21 0.1 21.64 6.15 12.21 25.9 14.8 12.8  42110   4972
+##   D.0.50 D.0.70 D.1.10 D.2.00 D.3.00 D.5.00 SPM10 SPM2.5 SPM1 Benzene Toluene
+## 1   4260   1006    271     31     11      3   6.5    5.4  4.3     1.1     0.8
+## 2   1071    396    148     25     11      3   2.5    1.4  0.8     0.4     0.3
+## 3    984    291     94     16      7      2   2.2    1.5  1.1      NA      NA
+## 4   1272    352    122     27     13      4   3.6    2.2  1.6     1.4     1.6
+## 5   1059    276     85     14      6      2   2.4    1.9  1.5     0.8     0.6
+## 6   1975    517    153     18      7      2   3.8    3.0  2.4     1.1     0.6
+##   Etilbenzen MP.xylene O.xylene   T  ws   wd   rh   P pioggia radon
+## 1        0.1       0.4      0.2 3.3 0.4 CALM 99.0 977       0   584
+## 2        0.0       0.0      0.3 6.3 1.3   NE 98.1 974       0   254
+## 3         NA        NA       NA 4.2 0.6    S 98.9 977       0   328
+## 4        0.3       1.0      0.4 3.8 0.5    S 97.6 977       0   475
+## 5        0.1       0.4      0.1 3.2 0.7  ENE 98.1 976       0   470
+## 6        0.1       0.3      0.1 2.9 0.6  SSE 98.1 978       0   332
+\end{verbatim}
+
+We now see the summary of the data
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Mese.Anno             giorno          data                so2       
+##  Length:365         Min.   : 1.00   Length:365         Min.   :0.000  
+##  Class :character   1st Qu.: 8.00   Class :character   1st Qu.:2.000  
+##  Mode  :character   Median :16.00   Mode  :character   Median :2.800  
+##                     Mean   :15.72                      Mean   :2.724  
+##                     3rd Qu.:23.00                      3rd Qu.:3.500  
+##                     Max.   :31.00                      Max.   :7.000  
+##                                                        NA's   :18     
+##       nox               no              no2              o3       
+##  Min.   :  4.08   Min.   : 0.340   Min.   :-0.20   Min.   : 1.40  
+##  1st Qu.: 14.76   1st Qu.: 4.518   1st Qu.: 6.40   1st Qu.:34.38  
+##  Median : 19.32   Median : 6.920   Median :10.13   Median :53.45  
+##  Mean   : 27.22   Mean   :10.022   Mean   :11.87   Mean   :51.56  
+##  3rd Qu.: 32.59   3rd Qu.: 9.557   3rd Qu.:15.59   3rd Qu.:69.60  
+##  Max.   :159.05   Max.   :82.680   Max.   :34.91   Max.   :98.40  
+##  NA's   :9        NA's   :9        NA's   :9       NA's   :3      
+##       pm10            pm25           D.0.28           D.0.40     
+##  Min.   : 3.00   Min.   : 0.70   Min.   :  1177   Min.   :  362  
+##  1st Qu.:10.50   1st Qu.: 5.45   1st Qu.:  8066   1st Qu.: 1232  
+##  Median :14.80   Median : 8.00   Median : 16774   Median : 2210  
+##  Mean   :17.34   Mean   :10.02   Mean   : 29425   Mean   : 3854  
+##  3rd Qu.:21.00   3rd Qu.:11.70   3rd Qu.: 29443   3rd Qu.: 4268  
+##  Max.   :62.70   Max.   :44.50   Max.   :224855   Max.   :29781  
+##  NA's   :44      NA's   :42      NA's   :81       NA's   :81     
+##      D.0.50            D.0.70           D.1.10           D.2.00      
+##  Min.   :  191.0   Min.   :  48.0   Min.   :  17.0   Min.   :  4.00  
+##  1st Qu.:  636.0   1st Qu.: 243.8   1st Qu.: 119.0   1st Qu.: 34.00  
+##  Median :  998.5   Median : 356.0   Median : 172.5   Median : 55.00  
+##  Mean   : 1686.2   Mean   : 510.5   Mean   : 230.9   Mean   : 66.61  
+##  3rd Qu.: 2047.8   3rd Qu.: 664.5   3rd Qu.: 292.5   3rd Qu.: 80.25  
+##  Max.   :10618.0   Max.   :2309.0   Max.   :1090.0   Max.   :349.00  
+##  NA's   :81        NA's   :81       NA's   :81       NA's   :81      
+##      D.3.00          D.5.00           SPM10            SPM2.5      
+##  Min.   :  2.0   Min.   : 1.000   Min.   : 0.600   Min.   : 0.300  
+##  1st Qu.: 12.0   1st Qu.: 2.000   1st Qu.: 2.500   1st Qu.: 1.300  
+##  Median : 19.0   Median : 4.000   Median : 3.800   Median : 2.100  
+##  Mean   : 22.9   Mean   : 4.817   Mean   : 5.088   Mean   : 2.919  
+##  3rd Qu.: 28.0   3rd Qu.: 6.000   3rd Qu.: 6.250   3rd Qu.: 3.800  
+##  Max.   :109.0   Max.   :36.000   Max.   :22.500   Max.   :16.300  
+##  NA's   :81      NA's   :81       NA's   :81       NA's   :81      
+##       SPM1           Benzene         Toluene        Etilbenzen    
+##  Min.   : 0.100   Min.   :0.300   Min.   :0.200   Min.   :0.0000  
+##  1st Qu.: 0.500   1st Qu.:0.725   1st Qu.:0.500   1st Qu.:0.1000  
+##  Median : 1.000   Median :1.000   Median :1.000   Median :0.2000  
+##  Mean   : 1.719   Mean   :1.042   Mean   :1.138   Mean   :0.1884  
+##  3rd Qu.: 1.700   3rd Qu.:1.375   3rd Qu.:1.600   3rd Qu.:0.3000  
+##  Max.   :12.600   Max.   :2.200   Max.   :3.000   Max.   :0.6000  
+##  NA's   :81       NA's   :279     NA's   :279     NA's   :279     
+##    MP.xylene         O.xylene            T               ws        
+##  Min.   :0.0000   Min.   : 0.000   Min.   :-0.50   Min.   : 0.000  
+##  1st Qu.:0.2250   1st Qu.: 0.525   1st Qu.: 7.80   1st Qu.: 0.700  
+##  Median :0.5000   Median : 1.300   Median :13.10   Median : 1.000  
+##  Mean   :0.5849   Mean   : 1.777   Mean   :14.29   Mean   : 1.259  
+##  3rd Qu.:0.8750   3rd Qu.: 2.000   3rd Qu.:21.50   3rd Qu.: 1.400  
+##  Max.   :1.7000   Max.   :16.500   Max.   :31.70   Max.   :24.700  
+##  NA's   :279      NA's   :279      NA's   :14      NA's   :4       
+##       wd                  rh              P            pioggia       
+##  Length:365         Min.   :22.20   Min.   :946.0   Min.   : 0.0000  
+##  Class :character   1st Qu.:61.88   1st Qu.:979.0   1st Qu.: 0.0000  
+##  Mode  :character   Median :73.35   Median :981.0   Median : 0.0000  
+##                     Mean   :73.65   Mean   :980.9   Mean   : 0.7713  
+##                     3rd Qu.:84.95   3rd Qu.:983.0   3rd Qu.: 0.0000  
+##                     Max.   :99.00   Max.   :994.0   Max.   :93.5000  
+##                     NA's   :9       NA's   :14      NA's   :9        
+##      radon       
+##  Min.   : 137.0  
+##  1st Qu.: 434.8  
+##  Median : 657.0  
+##  Mean   : 755.3  
+##  3rd Qu.: 939.2  
+##  Max.   :2807.0  
+##  NA's   :13
+\end{verbatim}
+
+We can change the format of the date
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# change date format}
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Date\_form =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(data), }\AttributeTok{format =} \StringTok{"\%d/\%m/\%y"}\NormalTok{))}
+\CommentTok{\#head(data)}
+\end{Highlighting}
+\end{Shaded}
+
+we check how many NA in each column
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colsum }\OtherTok{\textless{}{-}} \FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(data))}
+\FunctionTok{class}\NormalTok{(colsum)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] "numeric"
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{colsum}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##  Mese.Anno     giorno       data        so2        nox         no        no2 
+##          0          0          0         18          9          9          9 
+##         o3       pm10       pm25     D.0.28     D.0.40     D.0.50     D.0.70 
+##          3         44         42         81         81         81         81 
+##     D.1.10     D.2.00     D.3.00     D.5.00      SPM10     SPM2.5       SPM1 
+##         81         81         81         81         81         81         81 
+##    Benzene    Toluene Etilbenzen  MP.xylene   O.xylene          T         ws 
+##        279        279        279        279        279         14          4 
+##         wd         rh          P    pioggia      radon  Date_form 
+##          0          9         14          9         13          0
+\end{verbatim}
+
+Then we remove the columns with too many NA (which NA value
+\textgreater{} 20\% in a column)
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\FunctionTok{which}\NormalTok{(}\FunctionTok{colSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(data))}\SpecialCharTok{\textless{}}\DecValTok{80}\NormalTok{))}
+
+\CommentTok{\#View(data)}
+\end{Highlighting}
+\end{Shaded}
+
+Check the new statistics of the datasets
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Mese.Anno             giorno          data                so2       
+##  Length:365         Min.   : 1.00   Length:365         Min.   :0.000  
+##  Class :character   1st Qu.: 8.00   Class :character   1st Qu.:2.000  
+##  Mode  :character   Median :16.00   Mode  :character   Median :2.800  
+##                     Mean   :15.72                      Mean   :2.724  
+##                     3rd Qu.:23.00                      3rd Qu.:3.500  
+##                     Max.   :31.00                      Max.   :7.000  
+##                                                        NA's   :18     
+##       nox               no              no2              o3       
+##  Min.   :  4.08   Min.   : 0.340   Min.   :-0.20   Min.   : 1.40  
+##  1st Qu.: 14.76   1st Qu.: 4.518   1st Qu.: 6.40   1st Qu.:34.38  
+##  Median : 19.32   Median : 6.920   Median :10.13   Median :53.45  
+##  Mean   : 27.22   Mean   :10.022   Mean   :11.87   Mean   :51.56  
+##  3rd Qu.: 32.59   3rd Qu.: 9.557   3rd Qu.:15.59   3rd Qu.:69.60  
+##  Max.   :159.05   Max.   :82.680   Max.   :34.91   Max.   :98.40  
+##  NA's   :9        NA's   :9        NA's   :9       NA's   :3      
+##       pm10            pm25             T               ws        
+##  Min.   : 3.00   Min.   : 0.70   Min.   :-0.50   Min.   : 0.000  
+##  1st Qu.:10.50   1st Qu.: 5.45   1st Qu.: 7.80   1st Qu.: 0.700  
+##  Median :14.80   Median : 8.00   Median :13.10   Median : 1.000  
+##  Mean   :17.34   Mean   :10.02   Mean   :14.29   Mean   : 1.259  
+##  3rd Qu.:21.00   3rd Qu.:11.70   3rd Qu.:21.50   3rd Qu.: 1.400  
+##  Max.   :62.70   Max.   :44.50   Max.   :31.70   Max.   :24.700  
+##  NA's   :44      NA's   :42      NA's   :14      NA's   :4       
+##       wd                  rh              P            pioggia       
+##  Length:365         Min.   :22.20   Min.   :946.0   Min.   : 0.0000  
+##  Class :character   1st Qu.:61.88   1st Qu.:979.0   1st Qu.: 0.0000  
+##  Mode  :character   Median :73.35   Median :981.0   Median : 0.0000  
+##                     Mean   :73.65   Mean   :980.9   Mean   : 0.7713  
+##                     3rd Qu.:84.95   3rd Qu.:983.0   3rd Qu.: 0.0000  
+##                     Max.   :99.00   Max.   :994.0   Max.   :93.5000  
+##                     NA's   :9       NA's   :14      NA's   :9        
+##      radon          Date_form         
+##  Min.   : 137.0   Min.   :2021-01-01  
+##  1st Qu.: 434.8   1st Qu.:2021-04-02  
+##  Median : 657.0   Median :2021-07-02  
+##  Mean   : 755.3   Mean   :2021-07-02  
+##  3rd Qu.: 939.2   3rd Qu.:2021-10-01  
+##  Max.   :2807.0   Max.   :2021-12-31  
+##  NA's   :13
+\end{verbatim}
+
+Fill the NA value with column median value
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data }\OtherTok{\textless{}{-}}\NormalTok{ data }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}}\FunctionTok{replace\_na}\NormalTok{(., }\FunctionTok{median}\NormalTok{(., }\AttributeTok{na.rm=}\ConstantTok{TRUE}\NormalTok{))))}
+\CommentTok{\#View(data)}
+
+
+\CommentTok{\# look at thesummary after fill in NA}
+\FunctionTok{summary}\NormalTok{(data)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   Mese.Anno             giorno          data                so2       
+##  Length:365         Min.   : 1.00   Length:365         Min.   :0.000  
+##  Class :character   1st Qu.: 8.00   Class :character   1st Qu.:2.100  
+##  Mode  :character   Median :16.00   Mode  :character   Median :2.800  
+##                     Mean   :15.72                      Mean   :2.728  
+##                     3rd Qu.:23.00                      3rd Qu.:3.500  
+##                     Max.   :31.00                      Max.   :7.000  
+##       nox               no              no2              o3       
+##  Min.   :  4.08   Min.   : 0.340   Min.   :-0.20   Min.   : 1.40  
+##  1st Qu.: 14.83   1st Qu.: 4.550   1st Qu.: 6.66   1st Qu.:34.60  
+##  Median : 19.32   Median : 6.920   Median :10.13   Median :53.45  
+##  Mean   : 27.02   Mean   : 9.946   Mean   :11.83   Mean   :51.57  
+##  3rd Qu.: 32.37   3rd Qu.: 9.420   3rd Qu.:15.49   3rd Qu.:69.60  
+##  Max.   :159.05   Max.   :82.680   Max.   :34.91   Max.   :98.40  
+##       pm10            pm25              T               ws        
+##  Min.   : 3.00   Min.   : 0.700   Min.   :-0.50   Min.   : 0.000  
+##  1st Qu.:11.00   1st Qu.: 5.600   1st Qu.: 8.00   1st Qu.: 0.700  
+##  Median :14.80   Median : 8.000   Median :13.10   Median : 1.000  
+##  Mean   :17.03   Mean   : 9.784   Mean   :14.24   Mean   : 1.256  
+##  3rd Qu.:19.50   3rd Qu.:11.200   3rd Qu.:21.20   3rd Qu.: 1.400  
+##  Max.   :62.70   Max.   :44.500   Max.   :31.70   Max.   :24.700  
+##       wd                  rh              P            pioggia       
+##  Length:365         Min.   :22.20   Min.   :946.0   Min.   : 0.0000  
+##  Class :character   1st Qu.:62.00   1st Qu.:979.0   1st Qu.: 0.0000  
+##  Mode  :character   Median :73.35   Median :981.0   Median : 0.0000  
+##                     Mean   :73.64   Mean   :980.9   Mean   : 0.7523  
+##                     3rd Qu.:84.70   3rd Qu.:983.0   3rd Qu.: 0.0000  
+##                     Max.   :99.00   Max.   :994.0   Max.   :93.5000  
+##      radon          Date_form         
+##  Min.   : 137.0   Min.   :2021-01-01  
+##  1st Qu.: 448.0   1st Qu.:2021-04-02  
+##  Median : 657.0   Median :2021-07-02  
+##  Mean   : 751.8   Mean   :2021-07-02  
+##  3rd Qu.: 936.0   3rd Qu.:2021-10-01  
+##  Max.   :2807.0   Max.   :2021-12-31
+\end{verbatim}
+
+\hypertarget{data-analysis}{%
+\subsection{2. Data Analysis}\label{data-analysis}}
+
+First we see the correlation matrix of the dataset
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# First we see the correlation matrix of the dataset}
+\NormalTok{correlation }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(data[}\FunctionTok{c}\NormalTok{(}\StringTok{"giorno"}\NormalTok{,}\StringTok{"so2"}\NormalTok{,}\StringTok{"nox"}\NormalTok{,}\StringTok{"no"}\NormalTok{,}
+                          \StringTok{"no2"}\NormalTok{,}\StringTok{"o3"}\NormalTok{,}\StringTok{"pm10"}\NormalTok{,}\StringTok{"pm25"}\NormalTok{,}\StringTok{"T"}\NormalTok{,}
+                          \StringTok{"ws"}\NormalTok{,}\StringTok{"rh"}\NormalTok{,}\StringTok{"P"}\NormalTok{,}\StringTok{"pioggia"}\NormalTok{,}\StringTok{"radon"}\NormalTok{)])}
+\FunctionTok{round}\NormalTok{(correlation, }\DecValTok{2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##         giorno   so2   nox    no   no2    o3  pm10  pm25     T    ws    rh
+## giorno    1.00 -0.03  0.10  0.10  0.08 -0.02  0.17  0.14  0.03  0.04 -0.05
+## so2      -0.03  1.00  0.03  0.05 -0.02  0.01  0.17  0.11  0.23 -0.05 -0.02
+## nox       0.10  0.03  1.00  0.96  0.75 -0.71  0.53  0.74 -0.44 -0.20  0.42
+## no        0.10  0.05  0.96  1.00  0.54 -0.63  0.56  0.74 -0.40 -0.17  0.38
+## no2       0.08 -0.02  0.75  0.54  1.00 -0.66  0.29  0.48 -0.40 -0.18  0.36
+## o3       -0.02  0.01 -0.71 -0.63 -0.66  1.00 -0.32 -0.54  0.70  0.05 -0.76
+## pm10      0.17  0.17  0.53  0.56  0.29 -0.32  1.00  0.86  0.02 -0.16  0.10
+## pm25      0.14  0.11  0.74  0.74  0.48 -0.54  0.86  1.00 -0.30 -0.18  0.31
+## T         0.03  0.23 -0.44 -0.40 -0.40  0.70  0.02 -0.30  1.00 -0.07 -0.66
+## ws        0.04 -0.05 -0.20 -0.17 -0.18  0.05 -0.16 -0.18 -0.07  1.00 -0.12
+## rh       -0.05 -0.02  0.42  0.38  0.36 -0.76  0.10  0.31 -0.66 -0.12  1.00
+## P         0.01 -0.12  0.16  0.19  0.02  0.07  0.21  0.25  0.00 -0.48 -0.19
+## pioggia   0.16  0.01  0.03  0.01  0.09 -0.12  0.01  0.03 -0.08  0.66 -0.18
+## radon     0.16  0.06  0.56  0.51  0.50 -0.34  0.63  0.65  0.08 -0.29  0.08
+##             P pioggia radon
+## giorno   0.01    0.16  0.16
+## so2     -0.12    0.01  0.06
+## nox      0.16    0.03  0.56
+## no       0.19    0.01  0.51
+## no2      0.02    0.09  0.50
+## o3       0.07   -0.12 -0.34
+## pm10     0.21    0.01  0.63
+## pm25     0.25    0.03  0.65
+## T        0.00   -0.08  0.08
+## ws      -0.48    0.66 -0.29
+## rh      -0.19   -0.18  0.08
+## P        1.00   -0.42  0.26
+## pioggia -0.42    1.00 -0.03
+## radon    0.26   -0.03  1.00
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{plot\_corr}\OtherTok{\textless{}{-}}\FunctionTok{ggcorrplot}\NormalTok{(correlation, }\AttributeTok{hc.order =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lab=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{lab\_size =} \DecValTok{3}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Correlation plot of data"}\NormalTok{)}
+\NormalTok{plot\_corr}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-9-1.pdf}
+
+Now we plot and create model for few higly correlated aspects:
+
+We already know that the Ozone has the effect on relative
+humidity.Higher relative humidity is generally associated with lower
+ozone levels.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# linear regresion pot ozone and relative humidity}
+\FunctionTok{ggplot}\NormalTok{(data,}\FunctionTok{aes}\NormalTok{(o3, rh)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method=}\StringTok{\textquotesingle{}lm\textquotesingle{}}\NormalTok{, }\AttributeTok{se=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color=}\StringTok{\textquotesingle{}turquoise4\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}Ozone concentration\textquotesingle{}}\NormalTok{, }\AttributeTok{y=}\StringTok{\textquotesingle{}relative humidity\textquotesingle{}}\NormalTok{, }\AttributeTok{title=}\StringTok{\textquotesingle{}Linear Regression Plot of o3 and rh\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{size=}\DecValTok{20}\NormalTok{, }\AttributeTok{face=}\StringTok{\textquotesingle{}bold\textquotesingle{}}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_regline\_equation}\NormalTok{(}\AttributeTok{label.y =} \DecValTok{130}\NormalTok{, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ ..eq.label..)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_regline\_equation}\NormalTok{(}\AttributeTok{label.y =} \DecValTok{120}\NormalTok{, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ ..rr.label..))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: The dot-dot notation (`..eq.label..`) was deprecated in ggplot2 3.4.0.
+## i Please use `after_stat(eq.label)` instead.
+## This warning is displayed once every 8 hours.
+## Call `lifecycle::last_lifecycle_warnings()` to see where this warning was
+## generated.
+\end{verbatim}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-10-1.pdf}
+
+We can also see the effect of Oxides of nitrogen to the Ozone
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# regresion plot ozone and oxides of nitrogen}
+\FunctionTok{ggplot}\NormalTok{(data,}\FunctionTok{aes}\NormalTok{(o3, nox)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"loess"}\NormalTok{, }
+              \AttributeTok{formula =}\NormalTok{ y }\SpecialCharTok{\textasciitilde{}}\NormalTok{ x,  }\AttributeTok{se=}\ConstantTok{TRUE}\NormalTok{,}\AttributeTok{color=}\StringTok{\textquotesingle{}turquoise4\textquotesingle{}}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{x=}\StringTok{\textquotesingle{}Ozone concentration\textquotesingle{}}\NormalTok{, }\AttributeTok{y=}\StringTok{\textquotesingle{}Oxides of nitrogen\textquotesingle{}}\NormalTok{, }\AttributeTok{title=}\StringTok{\textquotesingle{}Regression plot of o3 and nox\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{plot.title =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{hjust=}\FloatTok{0.5}\NormalTok{, }\AttributeTok{size=}\DecValTok{20}\NormalTok{, }\AttributeTok{face=}\StringTok{\textquotesingle{}bold\textquotesingle{}}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_regline\_equation}\NormalTok{(}\AttributeTok{label.x =} \DecValTok{80}\NormalTok{, }\AttributeTok{label.y =} \DecValTok{150}\NormalTok{, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ ..eq.label..)) }\SpecialCharTok{+}
+  \FunctionTok{stat\_regline\_equation}\NormalTok{(}\AttributeTok{label.x =} \DecValTok{80}\NormalTok{,}\AttributeTok{label.y =} \DecValTok{140}\NormalTok{, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =}\NormalTok{ ..rr.label..))}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-11-1.pdf}
+
+We also know that the ozone is more readily formed when the temperature
+is warm. We can see the relationship between ozone and temperature.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# comparing ozone and temperature}
+
+\NormalTok{oztem\_plot}\OtherTok{\textless{}{-}}\FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(Date\_form)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ o3, }\AttributeTok{colour =} \StringTok{"o3"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ T, }\AttributeTok{colour =} \StringTok{"Temperature"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Plot trend between ozone conc and Temperature"}\NormalTok{)}
+\FunctionTok{ggplotly}\NormalTok{(oztem\_plot)}
+\end{Highlighting}
+\end{Shaded}
+
+Plotting histogram
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pmHistos }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{ (data) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{color=}\StringTok{"Var"}\NormalTok{,}\AttributeTok{x=}\StringTok{"pm"}\NormalTok{,}\AttributeTok{y=}\StringTok{"Count"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{pm10, }\AttributeTok{fill=} \StringTok{"pm10"}\NormalTok{),  }\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{ , }\AttributeTok{bins=}\DecValTok{50}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_histogram}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{pm25, }\AttributeTok{fill=} \StringTok{"pm25"}\NormalTok{), }\AttributeTok{alpha =} \FloatTok{0.4}\NormalTok{ , }\AttributeTok{bins=}\DecValTok{50}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"blue"}\NormalTok{,}\StringTok{"green"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Histogram of pm10 and pm25 comparison"}\NormalTok{)}
+\NormalTok{pmHistos}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-13-1.pdf}
+
+time series plot
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{o3\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{o3)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{""}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Time series plot of O3 by date"}\NormalTok{)}
+
+
+\FunctionTok{ggplotly}\NormalTok{(o3\_plot)}
+\end{Highlighting}
+\end{Shaded}
+
+Plot with different gas, the result is in contrast with the
+concentration of o3
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gas\_plot}\OtherTok{\textless{}{-}}\FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(Date\_form)) }\SpecialCharTok{+} 
+  \CommentTok{\#geom\_line(aes(y = o3, colour = "o3")) }
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ no, }\AttributeTok{colour =} \StringTok{"no"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ nox, }\AttributeTok{colour =} \StringTok{"nox"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ no2, }\AttributeTok{colour =} \StringTok{"no2"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ so2, }\AttributeTok{colour =} \StringTok{"so2"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Time series plot trend of different gases throughtout the year"}\NormalTok{)}
+\FunctionTok{ggplotly}\NormalTok{(gas\_plot)}
+\end{Highlighting}
+\end{Shaded}
+
+We can see that the o3 increase in the middle of the year, while the
+other gas no,no2 and nox are higher at the beginning and the end of
+year. Meanwhile, the concentration of so2 remain relatively constant
+throughtout all year.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# temperature}
+\NormalTok{temp\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{T)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}red\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Temperature"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Temperature trend throughout the year"}\NormalTok{)}
+
+\CommentTok{\#temp\_plot}
+
+\CommentTok{\#ggplotly(temp\_plot)}
+
+
+
+\CommentTok{\# precipitation}
+\NormalTok{precipi\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{pioggia)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Precipitation"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Amount of precipitation throughout the year"}\NormalTok{)}
+
+\CommentTok{\#precipi\_plot}
+
+\CommentTok{\#ggplotly(precipi\_plot)}
+
+\CommentTok{\# radon}
+\NormalTok{radon\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{radon)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Radon"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Amount of Radon throughot the year"}\NormalTok{)}
+
+\CommentTok{\#radon\_plot}
+
+\CommentTok{\#ggplotly(radon\_plot)}
+
+\CommentTok{\#windspeed}
+\NormalTok{windspeed\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{ws)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"ws"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Wind speed plot"}\NormalTok{)}
+
+\CommentTok{\#windspeed}
+\NormalTok{pressure\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{P)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Pressure"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Pressure plot trend"}\NormalTok{)}
+
+\CommentTok{\#windspeed\_plot}
+
+\CommentTok{\#ggplotly(windspeed\_plot)}
+
+\NormalTok{combined\_plot1}\OtherTok{\textless{}{-}}\FunctionTok{ggarrange}\NormalTok{(precipi\_plot,windspeed\_plot,}
+                         \AttributeTok{nrow=}\DecValTok{2}\NormalTok{,}
+                         \AttributeTok{ncol=}\DecValTok{1}\NormalTok{)}
+\NormalTok{combined\_plot1}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-16-1.pdf}
+
+From the data visualization above, we might see that the precipitation
+and wind speed might be related, as the mode of the data are very near
+to each other. This might also be cause by error of the data recording.
+
+Next, we can see the temperature of the year are the highest at the
+middle of the year, and it might due to summer, and coldest at the
+beginning and end of the year. Meanwhile, the radon concentration and
+pressure remain relatively stable throughout the year.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{combined\_plot2}\OtherTok{\textless{}{-}}\FunctionTok{ggarrange}\NormalTok{(temp\_plot,radon\_plot,pressure\_plot,}
+                          \AttributeTok{nrow=}\DecValTok{2}\NormalTok{,}
+                          \AttributeTok{ncol=}\DecValTok{1}\NormalTok{)}
+\NormalTok{combined\_plot2}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## $`1`
+\end{verbatim}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-17-1.pdf}
+
+\begin{verbatim}
+## 
+## $`2`
+\end{verbatim}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-17-2.pdf}
+
+\begin{verbatim}
+## 
+## attr(,"class")
+## [1] "list"      "ggarrange"
+\end{verbatim}
+
+comparing ozone conc and nitrogen compound
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{gas2\_plot}\OtherTok{\textless{}{-}}\FunctionTok{ggplot}\NormalTok{(data, }\FunctionTok{aes}\NormalTok{(Date\_form)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ o3, }\AttributeTok{colour =} \StringTok{"o3"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ no, }\AttributeTok{colour =} \StringTok{"no"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ nox, }\AttributeTok{colour =} \StringTok{"nox"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{y =}\NormalTok{ no2, }\AttributeTok{colour =} \StringTok{"no2"}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ggtitle}\NormalTok{(}\StringTok{"Plot compatison ozone conc and nitrogen compound"}\NormalTok{)}
+\FunctionTok{ggplotly}\NormalTok{(gas2\_plot)}
+\end{Highlighting}
+\end{Shaded}
+
+We will examine the values of concentration of particulate particle (D),
+SPM and organic molecules separately because the missing of values will
+affect the quality of the dataset.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Add in new datafreame for visualization purpose}
+\NormalTok{data2 }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"TDG{-}LGZ{-}2021.csv"}\NormalTok{,}\AttributeTok{na.strings=}\FunctionTok{c}\NormalTok{(}\StringTok{" "}\NormalTok{,}\StringTok{"NA"}\NormalTok{), }\AttributeTok{sep=}\StringTok{";"}\NormalTok{)}
+
+\NormalTok{data2 }\OtherTok{\textless{}{-}}\NormalTok{data2 }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{Date\_form =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(data), }\AttributeTok{format =} \StringTok{"\%d/\%m/\%y"}\NormalTok{))}
+\CommentTok{\#View(data2)}
+\CommentTok{\#fill the all NA with 0}
+\NormalTok{data2[}\FunctionTok{is.na}\NormalTok{(data2)] }\OtherTok{\textless{}{-}}\DecValTok{0}
+\CommentTok{\#View(data2)}
+
+\NormalTok{Benzene\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{Benzene)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Benzene"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"2021{-}01{-}01"}\NormalTok{, }\StringTok{"2021{-}04{-}07"}\NormalTok{)))}
+\CommentTok{\#Benzene\_plot}
+
+
+\NormalTok{Toluene\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{Toluene)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Toluene"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"2021{-}01{-}01"}\NormalTok{, }\StringTok{"2021{-}04{-}07"}\NormalTok{)))}
+
+\NormalTok{Etilbenzen\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{Etilbenzen)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Etilbenzen"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"2021{-}01{-}01"}\NormalTok{, }\StringTok{"2021{-}04{-}07"}\NormalTok{)))}
+
+
+\NormalTok{MPxylene\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{MP.xylene)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"MP{-}xylene"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"2021{-}01{-}01"}\NormalTok{, }\StringTok{"2021{-}04{-}07"}\NormalTok{)))}
+
+
+\NormalTok{Oxylene\_plot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data2, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{Date\_form, }\AttributeTok{y=}\NormalTok{O.xylene)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{colour =} \StringTok{\textquotesingle{}magenta\textquotesingle{}}\NormalTok{) }\SpecialCharTok{+} 
+  \FunctionTok{xlab}\NormalTok{(}\StringTok{"Date"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{ylab}\NormalTok{(}\StringTok{"Oxylene"}\NormalTok{)}\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_date}\NormalTok{(}\AttributeTok{limits =} \FunctionTok{as.Date}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\StringTok{"2021{-}01{-}01"}\NormalTok{, }\StringTok{"2021{-}04{-}07"}\NormalTok{)))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{combined\_plot3}\OtherTok{\textless{}{-}}\FunctionTok{ggarrange}\NormalTok{(Benzene\_plot,Toluene\_plot,}
+                          \AttributeTok{nrow=}\DecValTok{2}\NormalTok{,}
+                          \AttributeTok{ncol=}\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Removed 268 rows containing missing values (`geom_line()`).
+## Removed 268 rows containing missing values (`geom_line()`).
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{combined\_plot3}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-20-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{combined\_plot4}\OtherTok{\textless{}{-}}\FunctionTok{ggarrange}\NormalTok{(Etilbenzen\_plot,MPxylene\_plot,Oxylene\_plot,}
+                          \AttributeTok{nrow=}\DecValTok{3}\NormalTok{,}
+                          \AttributeTok{ncol=}\DecValTok{1}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: Removed 268 rows containing missing values (`geom_line()`).
+## Removed 268 rows containing missing values (`geom_line()`).
+## Removed 268 rows containing missing values (`geom_line()`).
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{combined\_plot4}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-21-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Creating boxplot}
+\NormalTok{data\_mod }\OtherTok{\textless{}{-}} \FunctionTok{melt}\NormalTok{(data2, }\AttributeTok{id.vars=}\StringTok{\textquotesingle{}D.0.28\textquotesingle{}}\NormalTok{,  }
+                  \AttributeTok{measure.vars=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}D.0.40\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}D.0.50\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}D.0.70\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}D.1.10\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}D.2.00\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}D.3.00\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}D.5.00\textquotesingle{}}\NormalTok{)) }
+
+\NormalTok{boxplot }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data\_mod) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{D.}\FloatTok{0.28}\NormalTok{, }\AttributeTok{y=}\NormalTok{value, }\AttributeTok{color=}\NormalTok{variable))}
+\NormalTok{boxplot}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-22-1.pdf}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Creating boxplot}
+\NormalTok{data\_mod2 }\OtherTok{\textless{}{-}} \FunctionTok{melt}\NormalTok{(data2, }\AttributeTok{id.vars=}\StringTok{\textquotesingle{}SPM10\textquotesingle{}}\NormalTok{,  }
+                 \AttributeTok{measure.vars=}\FunctionTok{c}\NormalTok{(}\StringTok{\textquotesingle{}SPM10\textquotesingle{}}\NormalTok{,}\StringTok{\textquotesingle{}SPM2.5\textquotesingle{}}\NormalTok{, }\StringTok{\textquotesingle{}SPM1\textquotesingle{}}\NormalTok{)) }
+
+\NormalTok{boxplot2 }\OtherTok{\textless{}{-}} \FunctionTok{ggplot}\NormalTok{(data\_mod2) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{SPM10, }\AttributeTok{y=}\NormalTok{value, }\AttributeTok{color=}\NormalTok{variable))}
+\NormalTok{boxplot2}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-23-1.pdf}
+
+Now we reload the data to see the wind direction and wind speed plot. We
+can see that most of the wind goes along north and south, and south has
+the strongest wind. We remove the CALM wind because it does not
+contribute to wind direction.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data3 }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"TDG{-}LGZ{-}2021.csv"}\NormalTok{,}\AttributeTok{na.strings=}\FunctionTok{c}\NormalTok{(}\StringTok{" "}\NormalTok{,}\StringTok{"NA"}\NormalTok{), }\AttributeTok{sep=}\StringTok{";"}\NormalTok{)}
+\FunctionTok{View}\NormalTok{(data3)}
+\NormalTok{data3 }\OtherTok{\textless{}{-}}\NormalTok{ data3[}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(data3}\SpecialCharTok{$}\NormalTok{ws),] }\CommentTok{\# remove those with NA in ws column}
+\FunctionTok{View}\NormalTok{(data3)}
+
+
+\CommentTok{\# change the wind direction to a value}
+\NormalTok{factor\_wd }\OtherTok{\textless{}{-}} \FunctionTok{factor}\NormalTok{(data3}\SpecialCharTok{$}\NormalTok{wd)}
+\FunctionTok{print}\NormalTok{(factor\_wd)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   [1] CALM NE   S    S    ENE  SSE  CALM N    N    N    N    CALM CALM CALM N   
+##  [16] NNE  N    S    CALM CALM SSE  S    S    S    NE   S    CALM N    N    S   
+##  [31] SSE  CALM CALM S    S    CALM S    S    S    S    OSO  NNO  N    N    CALM
+##  [46] CALM CALM CALM CALM CALM CALM S    CALM N    CALM CALM N    N    N    N   
+##  [61] CALM CALM CALM N    S    CALM N    N    S    SSE  S    S    NE   CALM CALM
+##  [76] N    N    N    N    NNE  NNE  CALM OSO  CALM S    CALM CALM NNE  NNE  CALM
+##  [91] CALM CALM NNE  S    S    NO   S    S    SSE  SSE  SSE  N    N    N    N   
+## [106] N    S    NNO  CALM CALM N    N    N    CALM S    NO   SSE  S    S    S   
+## [121] S    CALM S    S    S    CALM CALM S    S    SSE  S    S    S    SSE  SO  
+## [136] S                             S    ONO  CALM S    N    CALM N    N    S   
+## [151] CALM S    CALM S    S    CALM CALM CALM CALM NNO  CALM SSO  NNO  NNO  CALM
+## [166] S    S    CALM S    S    S    S    S    SSO  S    CALM S    S    S    SSO 
+## [181] S    CALM S    O    CALM S    S    SSO  CALM SSO  S    S    S    S    CALM
+## [196] NO   NO   N    NNO  CALM CALM CALM S    S    S    S    S    CALM CALM SSE 
+## [211] S    SSE  CALM CALM OSO  CALM S    S    S    SSE  SE   CALM S    CALM CALM
+## [226] S    NO   N    N    S    CALM CALM CALM N    N    SSE  S    NO   N    S   
+## [241] CALM N    N    NNO  NO   NNO  N    NNO  S    CALM CALM NNO  CALM CALM CALM
+## [256] S    S    SSE  CALM S    S    NNO  N    N    CALM CALM S    SSE  N    S   
+## [271] N    NNO  S    S    S    S    NNO  N    N    NNO  NO   CALM NNE  NNE  NO  
+## [286] CALM CALM CALM CALM CALM S    CALM N    NNE  NNO  NO   NNO  CALM S    CALM
+## [301] CALM CALM S    SSE  S    N    N    N    N    NNO  NNO  S    S    CALM N   
+## [316] N    S    N    S    CALM CALM N    N    N    CALM SSE  SSE  S    NO   CALM
+## [331] S    S    N    S    NE   N    S    S    CALM S    NO   CALM CALM CALM S   
+## [346] NNE  NNE  N    S    CALM CALM S    CALM SSE  S    CALM CALM S    S    CALM
+## [361] S   
+## Levels:  CALM ENE N NE NNE NNO NO O ONO OSO S SE SO SSE SSO
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data3 }\OtherTok{\textless{}{-}}\NormalTok{ data3 }\SpecialCharTok{\%\textgreater{}\%} 
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{factor\_wd =} \FunctionTok{case\_when}\NormalTok{(wd }\SpecialCharTok{==} \StringTok{"CALM"}\SpecialCharTok{\textasciitilde{}} \DecValTok{120}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"ENE"}\SpecialCharTok{\textasciitilde{}} \FloatTok{67.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"N"}\SpecialCharTok{\textasciitilde{}} \DecValTok{0}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"NE"}\SpecialCharTok{\textasciitilde{}} \DecValTok{45}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"NNE"}\SpecialCharTok{\textasciitilde{}} \FloatTok{22.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"NNO"}\SpecialCharTok{\textasciitilde{}} \FloatTok{337.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"NO"}\SpecialCharTok{\textasciitilde{}} \DecValTok{315}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"O"}\SpecialCharTok{\textasciitilde{}} \DecValTok{270}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"ONO"}\SpecialCharTok{\textasciitilde{}} \FloatTok{292.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"OSO"}\SpecialCharTok{\textasciitilde{}} \FloatTok{247.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"S"}\SpecialCharTok{\textasciitilde{}} \DecValTok{180}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"SE"}\SpecialCharTok{\textasciitilde{}} \DecValTok{135}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"SO"}\SpecialCharTok{\textasciitilde{}} \DecValTok{225}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"SSE"}\SpecialCharTok{\textasciitilde{}} \FloatTok{157.5}\NormalTok{,}
+\NormalTok{                               wd }\SpecialCharTok{==} \StringTok{"SSO"}\SpecialCharTok{\textasciitilde{}} \FloatTok{202.5}\NormalTok{,))}
+\FunctionTok{View}\NormalTok{(data3)}
+\CommentTok{\# replace the NA values in the column with 0}
+\NormalTok{data3 }\OtherTok{\textless{}{-}}\NormalTok{ data3[}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(data3}\SpecialCharTok{$}\NormalTok{factor\_wd),] }\CommentTok{\# remove those with NA in factor wd column}
+\NormalTok{data3 }\OtherTok{\textless{}{-}}\NormalTok{ data3[}\SpecialCharTok{!}\NormalTok{(data3}\SpecialCharTok{$}\NormalTok{wd}\SpecialCharTok{==}\StringTok{"CALM"}\NormalTok{),] }\CommentTok{\# remove the wind direction with CALM}
+\FunctionTok{View}\NormalTok{(data3)}
+
+\CommentTok{\# Now we can plot the sw ans wd plot}
+
+\CommentTok{\# Plot the wind speed and direction}
+\FunctionTok{windRose}\NormalTok{(data3,}\AttributeTok{ws=}\StringTok{"ws"}\NormalTok{,}\AttributeTok{wd=}\StringTok{"factor\_wd"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\includegraphics{Siow-Jia-Sheng_files/figure-latex/unnamed-chunk-24-1.pdf}
+
+\end{document}

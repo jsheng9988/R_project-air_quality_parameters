@@ -1,0 +1,437 @@
+---
+title: "R project"
+author: "Siow Jia Sheng"
+date: "2023-12-13"
+output:
+  html_document: default
+  word_document: default
+  pdf_document: default
+always_allow_html: yes  
+---
+
+# 1. Data cleaning
+To prepare the data for further evaluation, we must perform data cleaning to remove the impurities fo the data, convert the data class, and check the data quality. 
+
+First we load the libraries
+```{r}
+library(magrittr)
+library(tidyverse)
+library(ggcorrplot)
+library(ggplot2)
+library(openair)
+library(plotly)
+library(ggpubr)
+library(reshape2)
+```
+
+First we import the dataset and view the first 5 lines.
+
+```{r}
+data <- read.csv("TDG-LGZ-2021.csv",na.strings=c(" ","NA"), sep=";")
+head(data)
+```
+
+We now see the summary of the data to see the mean, mode, median, number of NA in each column
+```{r}
+summary(data)
+```
+
+We can change the format of the date to prepare it for evaluation. 
+```{r}
+# change date format
+data <- data %>% mutate(Date_form = as.Date(as.character(data), format = "%d/%m/%y"))
+#head(data)
+```
+
+We can check the number of NA in each column
+```{r}
+
+colsum <- colSums(is.na(data))
+class(colsum)
+colsum
+```
+
+Then we remove the columns with too many NA (which NA value > 80% in a column), because the dataset will be biased if we put value inside it.
+```{r}
+
+data <- data %>% select(which(colSums(is.na(data))<80))
+
+#View(data)
+```
+
+
+Check the new statistics of the dataset
+```{r}
+
+
+summary(data)
+
+```
+
+Fill the NA value with column median value
+```{r}
+
+data <- data %>% mutate(across(where(is.numeric), ~replace_na(., median(., na.rm=TRUE))))
+#View(data)
+
+
+# look at thesummary after fill in NA
+summary(data)
+```
+
+
+
+
+## 2. Data Analysis
+
+
+First we see the correlation matrix of the dataset
+```{r}
+# First we see the correlation matrix of the dataset
+correlation <- cor(data[c("giorno","so2","nox","no",
+                          "no2","o3","pm10","pm25","T",
+                          "ws","rh","P","pioggia","radon")])
+round(correlation, 2)
+
+
+
+
+```
+
+
+Now we plot and create model for few highly correlated aspects:
+The box that are with deep red and deep blue and are highly correlated. 
+
+```{r}
+plot_corr<-ggcorrplot(correlation, hc.order = TRUE, lab=TRUE, lab_size = 3)+
+  ggtitle("Correlation plot of data")
+plot_corr
+
+```
+
+
+We already know that the Ozone has the effect on relative humidity.Higher relative humidity is generally associated with lower ozone levels.
+
+```{r}
+
+# linear regresion pot ozone and relative humidity
+ggplot(data,aes(o3, rh)) +
+  geom_point() +
+  geom_smooth(method='lm', se=TRUE, color='turquoise4') +
+  labs(x='Ozone concentration (microgr. m-3) ', y='relative humidity (%)', title='Linear Regression Plot of o3 and rh') +
+  theme(plot.title = element_text(hjust=0.5, size=20, face='bold')) +
+  stat_regline_equation(label.y = 130, aes(label = ..eq.label..)) +
+  stat_regline_equation(label.y = 120, aes(label = ..rr.label..))
+
+```
+
+We can also see the effect of Oxides of nitrogen to the Ozone:
+```{r}
+
+# regresion plot ozone and oxides of nitrogen
+ggplot(data,aes(o3, nox)) +
+  geom_point() +
+  geom_smooth(method = "loess", 
+              formula = y ~ x,  se=TRUE,color='turquoise4')+
+  labs(x='Ozone concentration (microgr. m-3) ', y='Oxides of nitrogen (microgr. m-3) ', title='Regression plot of o3 and nox') +
+  theme(plot.title = element_text(hjust=0.5, size=20, face='bold')) +
+  stat_regline_equation(label.x = 80, label.y = 150, aes(label = ..eq.label..)) +
+  stat_regline_equation(label.x = 80,label.y = 140, aes(label = ..rr.label..))
+
+```
+
+We also know that the ozone is more readily formed when the temperature is warm. We can see the relationship between ozone and temperature.
+```{r}
+# comparing ozone and temperature
+
+oztem_plot<-ggplot(data, aes(Date_form)) + 
+  geom_line(aes(y = o3, colour = "o3 (microgr. m-3) ")) +
+  geom_line(aes(y = T, colour = "Temperature (°C) ")) +
+  xlab("Date")+
+  ylab("T / o3 ")
+  ggtitle("Plot trend between ozone conc and Temperature")
+ggplotly(oztem_plot)
+```
+
+
+
+Now we plot the histogram for the pm in air for comparison. The most frequent measured mass concentration for pm10 is about 15 microgr.m-3, while the most frequent concentration of pm25 is around 8 microgr.m-3
+```{r}
+
+
+pmHistos <- ggplot (data) +
+  labs(color="Var",x="pm (microgr. m-3) ",y="Count")+
+  geom_histogram(aes(x=pm10, fill= "pm10"),  alpha = 0.4 , bins=50) + 
+  geom_histogram(aes(x=pm25, fill= "pm25"), alpha = 0.4 , bins=50) + 
+  scale_fill_manual(values = c("blue","green")) +
+  ggtitle("Histogram of pm10 and pm25 comparison")
+pmHistos
+
+```
+
+We can also plot a time series plot of Ozone throughout the year to see the trend.
+```{r}
+
+o3_plot <- ggplot(data, aes(x=Date_form, y=o3)) +
+  geom_line() + 
+  xlab("Date") +
+  ylab("o3 (microgr. m-3)") +
+  ggtitle("Time series plot of O3 by date")
+
+
+ggplotly(o3_plot)
+```
+
+Now we plot with different gas, the result is in contrast with the concentration of o3
+```{r}
+gas_plot<-ggplot(data, aes(Date_form)) + 
+  #geom_line(aes(y = o3, colour = "o3")) 
+  geom_line(aes(y = no, colour = "no")) +
+  geom_line(aes(y = nox, colour = "nox")) +
+  geom_line(aes(y = no2, colour = "no2")) +
+  geom_line(aes(y = so2, colour = "so2")) +
+  ggtitle("Time series plot trend of different gases throughtout the year")+
+  xlab("Date") +
+  ylab("Gas concentration (microgr. m-3)")
+ggplotly(gas_plot)
+```
+
+We can see that the o3 is the highest in the middle of the year, while the other gas no,no2 and nox are higher at the beginning and the end of year and the lowest at the middle of the year. We know that Ozone reacts with nitrogen oxides, therefore when the concentration of nitrogen oxides increase, ozone decreases. Meanwhile, the concentration of so2 remain relatively constant throughout all year.
+
+
+
+Now comparing ozone conc and nitrogen compound
+```{r}
+
+gas2_plot<-ggplot(data, aes(Date_form)) + 
+  geom_line(aes(y = o3, colour = "o3")) +
+  geom_line(aes(y = no, colour = "no")) +
+  geom_line(aes(y = nox, colour = "nox")) +
+  geom_line(aes(y = no2, colour = "no2")) +
+  xlab("Date")+
+  ylab("Gases (microgr. m-3)")
+  ggtitle("Plot comparison ozone conc and nitrogen compound")
+ggplotly(gas2_plot)
+```
+
+Now we look at then precipitation and wind speed through out the year:
+
+```{r}
+# temperature
+temp_plot <- ggplot(data, aes(x=Date_form, y=T)) +
+  geom_line(colour = 'red') + 
+  xlab("Date")+
+  ylab("Temperature (°C) ") +
+  ggtitle("Temperature trend throughout the year")
+
+#temp_plot
+
+#ggplotly(temp_plot)
+
+
+
+# precipitation
+precipi_plot <- ggplot(data, aes(x=Date_form, y=pioggia)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Precipitation(mm)") +
+  ggtitle("Amount of precipitation throughout the year")
+
+#precipi_plot
+
+#ggplotly(precipi_plot)
+
+# radon
+radon_plot <- ggplot(data, aes(x=Date_form, y=radon)) +
+  geom_point(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Radon (conc/m-3) ") +
+  ggtitle("Amount of Radon throughot the year")
+
+#radon_plot
+
+#ggplotly(radon_plot)
+
+#windspeed
+windspeed_plot <- ggplot(data, aes(x=Date_form, y=ws)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("ws(m s-1)") +
+  ggtitle("Wind speed plot throughout the year")
+
+#windspeed
+pressure_plot <- ggplot(data, aes(x=Date_form, y=P)) +
+  geom_point(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Pressure(hPa)")+
+  ggtitle("Pressure plot trend throughout the year")
+
+#windspeed_plot
+
+#ggplotly(windspeed_plot)
+
+combined_plot1<-ggarrange(precipi_plot,windspeed_plot,
+                         nrow=2,
+                         ncol=1)
+combined_plot1
+
+
+
+```
+
+From the data visualization above, we might see that the precipitation and wind speed might be related, as the mode of the data are very near to each other. This might also be cause by error of the data recording that cause a sudden spike in the data.  
+
+
+Next, we can see the temperature of the year are the highest at the middle of the year, and it might due to summer in July, and coldest at the beginning and end of the year. Meanwhile, the radon concentration and pressure remain relatively stable throughout the year.
+
+
+```{r}
+combined_plot2<-ggarrange(temp_plot,radon_plot,pressure_plot,
+                          nrow=2,
+                          ncol=1)
+combined_plot2
+```
+
+
+
+We will examine the values of concentration of particulate particle (D), SPM and organic molecules separately because the missing of values will affect the quality of the dataset. To do this, we reload the new dataset. We will limit the graph until April because the rest of the data was lost. 
+
+```{r}
+# Add in new datafreame for visualization purpose
+data2 <- read.csv("TDG-LGZ-2021.csv",na.strings=c(" ","NA"), sep=";")
+
+data2 <-data2 %>% mutate(Date_form = as.Date(as.character(data), format = "%d/%m/%y"))
+#View(data2)
+#fill the all NA with 0
+data2[is.na(data2)] <-0
+#View(data2)
+
+Benzene_plot <- ggplot(data2, aes(x=Date_form, y=Benzene)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Benzene(microgr. m-3) ")+
+  ggtitle("Daily concentration of Benzene")+
+  scale_x_date(limits = as.Date(c("2021-01-01", "2021-04-07")))
+#Benzene_plot
+
+
+Toluene_plot <- ggplot(data2, aes(x=Date_form, y=Toluene)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Toluene(microgr. m-3)")+
+  ggtitle("Daily concentration of Toluene")+
+  scale_x_date(limits = as.Date(c("2021-01-01", "2021-04-07")))
+
+Etilbenzen_plot <- ggplot(data2, aes(x=Date_form, y=Etilbenzen)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Etilbenzen(microgr. m-3)")+
+  ggtitle("Daily concentration of Etilbenzen")+
+  scale_x_date(limits = as.Date(c("2021-01-01", "2021-04-07")))
+
+
+MPxylene_plot <- ggplot(data2, aes(x=Date_form, y=MP.xylene)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("MP-xylene(microgr. m-3)")+
+  ggtitle("Daily concentration of MP-xylene")+
+  scale_x_date(limits = as.Date(c("2021-01-01", "2021-04-07")))
+
+
+Oxylene_plot <- ggplot(data2, aes(x=Date_form, y=O.xylene)) +
+  geom_line(colour = 'magenta') + 
+  xlab("Date")+
+  ylab("Oxylene(microgr. m-3)")+
+  ggtitle("Daily concentration of O-xylene")+
+  scale_x_date(limits = as.Date(c("2021-01-01", "2021-04-07")))
+
+```
+
+```{r}
+combined_plot3<-ggarrange(Benzene_plot,Toluene_plot,
+                          nrow=2,
+                          ncol=1)
+combined_plot3
+```
+
+```{r}
+combined_plot4<-ggarrange(Etilbenzen_plot,MPxylene_plot,Oxylene_plot,
+                          nrow=3,
+                          ncol=1)
+combined_plot4
+
+```
+
+Then we can also do boxplot to visualize the graph to see the to  total number concentration of particulate particles with different diameter. 
+
+
+```{r}
+# Creating boxplot
+data_mod <- melt(data2, id.vars='D.0.28',  
+                  measure.vars=c('D.0.40', 'D.0.50','D.0.70','D.1.10','D.2.00','D.3.00','D.5.00')) 
+
+boxplot <- ggplot(data_mod) + 
+  geom_boxplot(aes(x=D.0.28, y=value, color=variable))+
+  xlab("D")+
+  ylab("value (microgr. m-3)")+
+  ggtitle("Boxplot total number conc. of particulate particles with different diameters")
+boxplot
+```
+
+We can also use boxplot to view the different SPM estimated mass concentration of particulat matter with differnt diameter. 
+```{r}
+# Creating boxplot
+data_mod2 <- melt(data2, id.vars='SPM10',  
+                 measure.vars=c('SPM10','SPM2.5', 'SPM1')) 
+
+boxplot2 <- ggplot(data_mod2) + 
+  geom_boxplot(aes(x=SPM10, y=value, color=variable))+
+  xlab("SPM") +
+  ylab("value(microgr. m-3)")+
+  ggtitle("Boxplot mass conc. of particulate matter with different diameters")
+boxplot2
+```
+
+Now we reload the data to see the wind direction and wind speed plot.First we change each wind direction to numeric value along the compass.  We can see that most of the wind goes along north and south, and south has the strongest wind. We remove the CALM wind because it does not contribute to wind direction.
+
+```{r}
+
+
+data3 <- read.csv("TDG-LGZ-2021.csv",na.strings=c(" ","NA"), sep=";")
+#View(data3)
+data3 <- data3[!is.na(data3$ws),] # remove those with NA in ws column
+#View(data3)
+
+
+# change the wind direction to a value
+factor_wd <- factor(data3$wd)
+print(factor_wd)
+data3 <- data3 %>% 
+  mutate(factor_wd = case_when(wd == "CALM"~ 120,
+                               wd == "ENE"~ 67.5,
+                               wd == "N"~ 0,
+                               wd == "NE"~ 45,
+                               wd == "NNE"~ 22.5,
+                               wd == "NNO"~ 337.5,
+                               wd == "NO"~ 315,
+                               wd == "O"~ 270,
+                               wd == "ONO"~ 292.5,
+                               wd == "OSO"~ 247.5,
+                               wd == "S"~ 180,
+                               wd == "SE"~ 135,
+                               wd == "SO"~ 225,
+                               wd == "SSE"~ 157.5,
+                               wd == "SSO"~ 202.5,))
+#View(data3)
+# replace the NA values in the column with 0
+data3 <- data3[!is.na(data3$factor_wd),] # remove those with NA in factor wd column
+data3 <- data3[!(data3$wd=="CALM"),] # remove the wind direction with CALM
+#View(data3)
+
+# Now we can plot the sw ans wd plot
+
+# Plot the wind speed and direction
+windRose(data3,ws="ws",wd="factor_wd")
+
+```
+
